@@ -17,7 +17,9 @@ class D16Plus:
         b[14, 14] = 1.0
         b[14, 15] = 1.0
         b[15] = 0.5
+        b[15, 0] = -0.5
         return b
+
 
     def norm_sq(self, v):
         return float(np.asarray(v) @ self.gram @ np.asarray(v))
