@@ -11,13 +11,13 @@ class D16Plus:
 
     def _build(self):
         b = np.zeros((16, 16))
-        i = np.arange(14)
-        b[i, i] = 1.0
-        b[i, i + 1] = -1.0
-        b[14, 14] = 1.0
-        b[14, 15] = 1.0
-        b[15] = 0.5
-        b[15, 0] = -0.5
+        for idx in range(14):
+            b.flat[idx * 16 + idx] = 1.0
+            b.flat[idx * 16 + idx + 1] = -1.0
+        b.flat[14 * 16 + 14] = 1.0
+        b.flat[14 * 16 + 15] = 1.0
+        b[15] = np.full(16, 0.5)
+        b.flat[15 * 16] = -0.5
         return b
 
 
