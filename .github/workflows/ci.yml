@@ -1,0 +1,57 @@
+name: SAHQ Verification & Results
+
+on:
+  push:
+    branches: [ "main" ]
+    paths-ignore:
+      - 'results/**' # ป้องกันการรันซ้ำวนลูปเมื่อบอท Commit รูปกลับเข้ามา
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: write # อนุญาตให้ Workflow บันทึกไฟล์ผลลัพธ์ลง Repo ได้
+
+jobs:
+  run-and-plot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy matplotlib
+
+      - name: Run 19 Internal Verification Checks
+        run: |
+          python -c '
+          import sys
+          from sahq_test import SAHQTest
+          res = SAHQTest().summary()
+          if not res.get("all_pass", False):
+              sys.exit(1)
+          '
+
+      - name: Generate Results and Plots
+        run: python generate_results.py
+
+      - name: Upload Results as GitHub Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sahq-simulation-results
+          path: results/
+
+      - name: Auto-commit Results to Repository
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config --local user.email "github-actions[bot]@https://github.com"
+          git config --local user.name "github-actions[bot]"
+          git add results/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update simulation results and plots [skip ci]" && git push)
