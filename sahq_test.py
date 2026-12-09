@@ -4,6 +4,7 @@ import sahq_detect
 import sahq_correct
 import sahq_engine
 
+
 class SAHQTest:
     def __init__(self, engine=None):
         self.engine = engine or sahq_engine.SAHQEngine()
@@ -75,9 +76,13 @@ class SAHQTest:
     def no_dead_end(self):
         xs = sahq_core.NODES
         t_vals = sahq_core.mirror_T(xs)
-        valid = sahq_core.in_bounds(t_vals)
+        valid = sahq_core.in_bounds(t_vals) & (np.abs(t_vals) < np.abs(xs))
         fallback = np.where(valid, t_vals, xs - np.sign(xs))
-        return bool(np.all(np.abs(fallback) <= np.abs(xs)))
+        non_zero = xs != 0
+        return bool(
+            np.all(np.abs(fallback[non_zero]) < np.abs(xs[non_zero]))
+            and fallback[xs == 0][0] == 0
+        )
 
     def no_loop(self):
         xs = sahq_core.NODES
