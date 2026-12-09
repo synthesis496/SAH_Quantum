@@ -1,7 +1,5 @@
-#Copyright (c) 2026.Chutiphong Bunloed
-#All Rights Reserved.
-
 import numpy as np
+
 
 class D16Plus:
     def __init__(self):
@@ -13,9 +11,11 @@ class D16Plus:
 
     def _build(self):
         b = np.zeros((16, 16))
-        i = np.arange(15)
+        i = np.arange(14)
         b[i, i] = 1.0
         b[i, i + 1] = -1.0
+        b[14, 14] = 1.0
+        b[14, 15] = 1.0
         b[15] = 0.5
         return b
 
@@ -29,7 +29,8 @@ class D16Plus:
         return abs(self.det - 1.0) < 1e-9
 
     def self_dual(self):
-        return bool(np.allclose(self.gram, self.inverse))
+        is_integer_inv = np.allclose(self.inverse, np.round(self.inverse))
+        return bool(self.unimodular() and is_integer_inv)
 
     def coset(self, x):
         return int(abs(int(x)) % 2)
@@ -103,21 +104,22 @@ R_LABELS = np.array([f"R{i:02d}" for i in range(1, 16)])
 R_LOOKUP = {int(n): str(l) for n, l in zip(R_NODES, R_LABELS)}
 
 K_LABELS = np.array([f"K{i:02d}" for i in range(1, 8)])
-K_PAIRS = np.array([
-    [1, 63, 2],
-    [8, 56, 9],
-    [16, 48, 17],
-    [24, 40, 25],
-    [28, 36, 29],
-    [30, 34, 31],
-    [31, 33, 32],
+K_PAIRS = np.array([,
+ ,
+ ,
+ ,
+ ,
+ ,
+ ,
 ])
 K_LOOKUP = {str(l): p for l, p in zip(K_LABELS, K_PAIRS)}
 
-R_TO_K = {1: "K01", 3: "K01", 5: "K02", 7: "K02", 9: "K02",
-          11: "K03", 13: "K03", 15: "K03", 17: "K03",
-          19: "K04", 21: "K04", 23: "K04",
-          25: "K05", 27: "K06", 29: "K07"}
+R_TO_K = {
+    1: "K01", 3: "K01", 5: "K02", 7: "K02", 9: "K02",
+    11: "K03", 13: "K03", 15: "K03", 17: "K03",
+    19: "K04", 21: "K04", 23: "K04",
+    25: "K05", 27: "K06", 29: "K07",
+}
 
 
 def mirror_T(x, mu=MU):
