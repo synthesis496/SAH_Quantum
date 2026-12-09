@@ -104,13 +104,14 @@ R_LABELS = np.array([f"R{i:02d}" for i in range(1, 16)])
 R_LOOKUP = {int(n): str(l) for n, l in zip(R_NODES, R_LABELS)}
 
 K_LABELS = np.array([f"K{i:02d}" for i in range(1, 8)])
-K_PAIRS = np.array([,
- ,
- ,
- ,
- ,
- ,
- ,
+K_PAIRS = np.array([
+    (1, 63, 2),
+    (8, 56, 9),
+    (16, 48, 17),
+    (24, 40, 25),
+    (28, 36, 29),
+    (30, 34, 31),
+    (31, 33, 32),
 ])
 K_LOOKUP = {str(l): p for l, p in zip(K_LABELS, K_PAIRS)}
 
