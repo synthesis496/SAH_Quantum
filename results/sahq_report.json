@@ -1,0 +1,106 @@
+{
+  "config": {
+    "mu": 32,
+    "bound": 64,
+    "tau": 1.0,
+    "T": 1.0,
+    "a": -0.1,
+    "beta": 1.0
+  },
+  "verify": {
+    "passed": 19,
+    "total": 19,
+    "all_pass": true,
+    "detail": {
+      "mirror_involution": true,
+      "conservation_law": true,
+      "delta_q_zero": true,
+      "parity_odd_all_R": true,
+      "detect_all_R": true,
+      "correct_all_R": true,
+      "decay_to_zero": true,
+      "pair_sum_bound": true,
+      "mirror_pair_consistent": true,
+      "coverage_d_ge_23": true,
+      "d16_unimodular": true,
+      "d16_self_dual": true,
+      "d16_even": true,
+      "so32_generators": true,
+      "e8e8_generators": true,
+      "limit_cycle_closed": true,
+      "no_dead_end": true,
+      "no_loop": true,
+      "unique_attractor": true
+    }
+  },
+  "summary": {
+    "x0": 15,
+    "n_ticks": 12,
+    "fib_ticks": [
+      2.0,
+      3.0,
+      5.0,
+      8.0,
+      13.0,
+      21.0,
+      34.0,
+      55.0,
+      89.0,
+      144.0,
+      233.0,
+      377.0
+    ],
+    "R": "R08",
+    "K": "K03",
+    "pair": [
+      16,
+      48
+    ],
+    "max_steps": 17,
+    "decay_len": 16,
+    "final": 0,
+    "delta_q": 0,
+    "limit_closed": 1
+  },
+  "coverage": {
+    "detect": 15,
+    "correct": 7,
+    "total": 22,
+    "distance": 23
+  },
+  "benchmark": {
+    "detection": {
+      "ops": 1500,
+      "seconds": 0.010917420999998484,
+      "rate": 137395.0862571122
+    },
+    "correction": {
+      "ops": 1500,
+      "seconds": 0.006605946000000529,
+      "rate": 227068.15950355632
+    },
+    "sweep": {
+      "ops": 1500,
+      "seconds": 0.018081330000001117,
+      "rate": 82958.4991811945
+    },
+    "tick": {
+      "runs": 100,
+      "ticks_per_run": 15,
+      "seconds": 0.01764622299999985,
+      "latency_per_tick": 1.1764148666666567e-05
+    },
+    "coverage": {
+      "detect": 15,
+      "correct": 7,
+      "total": 22,
+      "distance": 23
+    },
+    "decay": {
+      "min": 2,
+      "max": 32,
+      "sum": 145,
+      "mean": 20.714285714285715
+    }
+  }
+}
