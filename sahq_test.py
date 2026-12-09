@@ -1,6 +1,3 @@
-#Copyright (c) 2026.Chutiphong Bunloed
-#All Rights Reserved.
-
 import numpy as np
 import sahq_core
 import sahq_detect
