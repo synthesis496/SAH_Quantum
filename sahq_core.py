@@ -10,16 +10,10 @@ class D16Plus:
         self.inverse = np.linalg.inv(self.gram)
 
     def _build(self):
-        b = np.zeros((16, 16))
-        for idx in range(14):
-            b.flat[idx * 16 + idx] = 1.0
-            b.flat[idx * 16 + idx + 1] = -1.0
-        b.flat[14 * 16 + 14] = 1.0
+        b = np.eye(16) - np.diag(np.ones(15), k=1)
         b.flat[14 * 16 + 15] = 1.0
-        b[15] = np.full(16, 0.5)
-        b.flat[15 * 16] = -0.5
+        b.flat[15 * 16 : 16 * 16] = np.array([-0.5] * 6 + [0.5] * 10)
         return b
-
 
     def norm_sq(self, v):
         return float(np.asarray(v) @ self.gram @ np.asarray(v))
