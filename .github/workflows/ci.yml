@@ -4,12 +4,12 @@ on:
   push:
     branches: [ "main" ]
     paths-ignore:
-      - 'results/**' # ป้องกันการรันซ้ำวนลูปเมื่อบอท Commit รูปกลับเข้ามา
+      - 'results/**'
   pull_request:
     branches: [ "main" ]
 
 permissions:
-  contents: write # อนุญาตให้ Workflow บันทึกไฟล์ผลลัพธ์ลง Repo ได้
+  contents: write
 
 jobs:
   run-and-plot:
@@ -30,14 +30,7 @@ jobs:
           pip install numpy matplotlib
 
       - name: Run 19 Internal Verification Checks
-        run: |
-          python -c '
-          import sys
-          from sahq_test import SAHQTest
-          res = SAHQTest().summary()
-          if not res.get("all_pass", False):
-              sys.exit(1)
-          '
+        run: python -c "import sys; from sahq_product import SAHQ; res = SAHQ().verify_summary(); print(res); sys.exit(0 if res['all_pass'] else 1)"
 
       - name: Generate Results and Plots
         run: python generate_results.py
